@@ -318,12 +318,18 @@ html{scroll-behavior:smooth}
 </div>
 </sc-if>
 </button>
+<div style="display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #E50000; color: #FFFFFF">
 <sc-if value="{{c.temVotos}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 13px 14px 9px; background: #E50000; color: #FFFFFF">
-<span style="font-weight: 700; font-size: 30px; line-height: 1">{{c.votos}}</span>
-<span style="font-weight: 700; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9">{{c.classifCurta}}</span>
+<div style="margin-right: auto; display: flex; flex-direction: column; gap: 3px; padding-top: 3px">
+<span style="font-weight: 700; font-size: 28px; line-height: 1">{{c.votos}}</span>
+<span style="font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9">{{c.classifCurta}}</span>
 </div>
 </sc-if>
+<a class="stp-btn" href="{{c.fbUrl}}" target="_blank" rel="noopener" aria-label="Compartilhar {{c.apelido}} no Facebook" title="Facebook" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #FFFFFF; color: #E50000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+<sc-if value="{{c.temFoto}}" hint-placeholder-val="{{ true }}">
+<a class="stp-btn" href="{{c.sant}}" download="{{c.arquivo}}" aria-label="Baixar o santinho de {{c.apelido}} para postar no Instagram ou enviar" title="Baixar santinho (Instagram)" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: #FFFFFF; color: #E50000"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg></a>
+</sc-if>
+</div>
 <div style="padding: 14px 12px 14px; display: flex; flex-direction: column; flex: 1; gap: 8px">
 <button class="stp-btn" type="button" onClick="{{c.abrir}}" style="align-self: stretch; min-height: 48px; padding: 3px 18px 0; border: 2px solid #E50000; background: #FFFFFF; color: #E50000; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Ver perfil completo</button>
 </div>
