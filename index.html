@@ -123,7 +123,7 @@ html{scroll-behavior:smooth}
 <div class="stp-rise-3" style="padding-left: var(--g); padding-right: 24px; display: flex; flex-direction: column; gap: 26px">
 <p style="margin: 0; max-width: 560px; font-size: 23px; line-height: 1.3; color: #333333"><strong style="font-weight: 700; color: #E50000">Obrigado, sócias e sócios: 28 eleitos!</strong><br>O grupo que mais elegeu conselheiros na Assembleia Geral.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a class="stp-btn" href="#candidatos" style="display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 4px 26px 0; background: #E50000; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: 0.08em; text-transform: uppercase">Conheça os eleitos</a>
+<a class="stp-btn" href="#candidatos" onClick="{{showConselheiros}}" style="display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 4px 26px 0; background: #E50000; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: 0.08em; text-transform: uppercase">Conheça os eleitos</a>
 <a class="stp-btn" href="#manifesto" style="display: inline-flex; align-items: center; min-height: 56px; padding: 4px 26px 0; border: 2px solid #111111; color: #111111; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: 0.08em; text-transform: uppercase">Leia o manifesto</a>
 </div>
 </div>
@@ -291,11 +291,11 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
 <sc-if value="{{isTodos}}" hint-placeholder-val="{{ true }}">
 <button class="stp-btn" type="button" onClick="{{showTodos}}" aria-pressed="true" style="min-height: 50px; padding: 3px 22px 0; border: 2px solid #E50000; background: #E50000; color: #FFFFFF; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Todos</button>
-<button class="stp-btn" type="button" onClick="{{showConselheiros}}" aria-pressed="false" style="min-height: 50px; padding: 3px 22px 0; border: 2px solid #111111; background: #FFFFFF; color: #111111; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Já são conselheiros</button>
+<button class="stp-btn" type="button" onClick="{{showConselheiros}}" aria-pressed="false" style="min-height: 50px; padding: 3px 22px 0; border: 2px solid #111111; background: #FFFFFF; color: #111111; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Eleitos</button>
 </sc-if>
 <sc-if value="{{isConselheiros}}" hint-placeholder-val="{{ false }}">
 <button class="stp-btn" type="button" onClick="{{showTodos}}" aria-pressed="false" style="min-height: 50px; padding: 3px 22px 0; border: 2px solid #111111; background: #FFFFFF; color: #111111; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Todos</button>
-<button class="stp-btn" type="button" onClick="{{showConselheiros}}" aria-pressed="true" style="min-height: 50px; padding: 3px 22px 0; border: 2px solid #E50000; background: #E50000; color: #FFFFFF; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Já são conselheiros</button>
+<button class="stp-btn" type="button" onClick="{{showConselheiros}}" aria-pressed="true" style="min-height: 50px; padding: 3px 22px 0; border: 2px solid #E50000; background: #E50000; color: #FFFFFF; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer">Eleitos</button>
 </sc-if>
 <span style="font-size: 17px; color: #555555; padding-left: 6px">{{countLabel}}</span>
 </div>
@@ -782,7 +782,7 @@ class Component extends DCLogic {
       else if (atual.length < MAX_COLA) { mudaCola(atual.concat([num])); rastrear("cola-escolheu-" + num, "Pôs na cola: " + num); }
     }
     var lista = CANDIDATOS.filter(function(c){
-      if (filtro === "conselheiros" && !c.cargo) return false;
+      if (filtro === "conselheiros" && ELEITOS.indexOf(c.num) < 0) return false;
       if (!q) return true;
       return semAcento(c.apelido + " " + c.nome).indexOf(q) >= 0 || c.num.indexOf(q.replace(/^0+/, "")) >= 0 || c.num === q;
     }).map(function(c0){ return monta(c0); });
@@ -866,7 +866,7 @@ class Component extends DCLogic {
       copiarCola: function(){ colaFeita("copiou-texto"); try { navigator.clipboard.writeText(colaTexto).then(function(){ self.setState({ colaCopiada: true }); }, function(){}); } catch (e) {} },
       totalLabel: String(CANDIDATOS.length),
       vazio: n === 0,
-      countLabel: n === 1 ? "1 candidato" : n + " candidatos",
+      countLabel: filtro === "conselheiros" ? (n === 1 ? "1 eleito" : n + " eleitos") : (n === 1 ? "1 candidato" : n + " candidatos"),
       q: this.state.q,
       isTodos: filtro === "todos",
       isConselheiros: filtro === "conselheiros",
