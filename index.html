@@ -306,7 +306,7 @@ html{scroll-behavior:smooth}
 <article id="cand-{{c.num}}" class="stp-lift stp-zoom" style="scroll-margin-top: 24px; display: flex; flex-direction: column; background: #FFFFFF; overflow: hidden">
 <button type="button" onClick="{{c.abrir}}" aria-label="Ver o perfil de {{c.apelido}}" title="Ver perfil completo" style="position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; overflow: hidden; cursor: pointer">
 <sc-if value="{{c.eleito}}" hint-placeholder-val="{{ true }}">
-<span class="stp-carimbo" aria-label="Eleito conselheiro">Eleito</span>
+<span class="stp-carimbo" aria-label="{{c.carimboAria}}">{{c.carimbo}}</span>
 </sc-if>
 <sc-if value="{{c.temFoto}}" hint-placeholder-val="{{ true }}">
 <img src="{{c.sant}}" alt="Santinho de {{c.apelido}}, candidato número {{c.num}}" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #AAABAE">
@@ -399,7 +399,7 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-wrap: wrap">
 <div style="position: relative; flex: 1 1 340px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #F2F2F2">
 <sc-if value="{{sel.eleito}}" hint-placeholder-val="{{ true }}">
-<span class="stp-carimbo" style="top: 44px; left: 44px; right: auto" aria-label="Eleito conselheiro">Eleito</span>
+<span class="stp-carimbo" style="top: 44px; left: 44px; right: auto" aria-label="{{sel.carimboAria}}">{{sel.carimbo}}</span>
 </sc-if>
 <sc-if value="{{sel.temQuad}}" hint-placeholder-val="{{ true }}">
 <img src="{{sel.quad}}" alt="Santinho de {{sel.apelido}}, número {{sel.num}}" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #FFFFFF">
@@ -689,6 +689,7 @@ function rastrear(caminho, titulo){
 })();
 // Eleitos ao Conselho Deliberativo na Assembleia Geral de 2026 (lista oficial do SPFC, listageralago-2026.pdf)
 var ELEITOS = ["002",  "005",  "006",  "008",  "012",  "015",  "020",  "023",  "028",  "030",  "032",  "033",  "036",  "038",  "043",  "049",  "054",  "061",  "067",  "068",  "071",  "074",  "077",  "080",  "083",  "087",  "101",  "103"];
+var ELEITAS = ["005", "023", "036"];
 var COLA_KEY = "stp-cola-2026";
 function lerCola(){ try { var v = JSON.parse(window.localStorage.getItem(COLA_KEY) || "[]"); return Array.isArray(v) ? v.filter(function(n){ return CANDIDATOS.some(function(c){ return c.num === n; }); }).slice(0, MAX_COLA) : []; } catch (e) { return []; } }
 function carregaImg(src){
@@ -787,7 +788,7 @@ class Component extends DCLogic {
     }).map(function(c0){ return monta(c0); });
     function monta(c0){
       var c = completa(c0);
-      return { num: c.num, apelido: c.apelido, nome: c.nome, eleito: ELEITOS.indexOf(c.num) >= 0, sant: c.sant, temFoto: !!c.sant, semFoto: !c.sant, conselheiro: !!c.cargo, cargo: c.cargo || "", formacao: c.formacao, atuacao: c.atuacao, temFormacao: !!c.formacao, temAtuacao: !!c.atuacao, temCv: !!(c.formacao || c.atuacao || c.socio), pagina: pagina(c), quad: c.foto || "", temQuad: !!c.foto, semQuad: !c.foto, arquivoQuad: "santinho-quadrado-" + c.num + ".jpg", compartilhou: function(){ rastrear("compartilhou-" + c.num, "Compartilhou no WhatsApp: " + c.num + " " + c.apelido); }, abrir: function(){ rastrear("perfil-" + c.num, "Abriu perfil: " + c.num + " " + c.apelido); self.setState({ sel: c.num, copiado: false }); }, naCola: cola.indexOf(c.num) >= 0, podeAdd: cola.indexOf(c.num) < 0 && !cheia, bloqueado: cola.indexOf(c.num) < 0 && cheia, alternar: function(){ alternar(c.num); }, socio: c.socio, temSocio: !!c.socio, prof: c.prof || "", temProf: !!c.prof, papel: /^Sócia/.test(c.socio || "") ? "Candidata" : "Candidato", prior: c.prior.map(function(t, i){ return { n: i + 1, t: t }; }), temPrior: c.prior.length > 0, bio: c.bio, temBio: !!c.bio, semTexto: !(c.formacao || c.atuacao || c.bio || c.socio || c.prior.length), areas: c.areasList.map(function(a){ return { nome: a }; }), waUrl: "https://wa.me/?text=" + encodeURIComponent(msg(c)), fbUrl: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pagina(c)) + "&quote=" + encodeURIComponent(msg(c)), xUrl: "https://x.com/intent/post?text=" + encodeURIComponent(msg(c)), arquivo: "santinho-" + c.num + "-" + semAcento(c.apelido).replace(/[^a-z0-9]+/g, "-") + ".jpg", temAreas: c.areasList.length > 0 };
+      return { num: c.num, apelido: c.apelido, nome: c.nome, eleito: ELEITOS.indexOf(c.num) >= 0, carimbo: ELEITAS.indexOf(c.num) >= 0 ? "Eleita" : "Eleito", carimboAria: ELEITAS.indexOf(c.num) >= 0 ? "Eleita conselheira" : "Eleito conselheiro", sant: c.sant, temFoto: !!c.sant, semFoto: !c.sant, conselheiro: !!c.cargo, cargo: c.cargo || "", formacao: c.formacao, atuacao: c.atuacao, temFormacao: !!c.formacao, temAtuacao: !!c.atuacao, temCv: !!(c.formacao || c.atuacao || c.socio), pagina: pagina(c), quad: c.foto || "", temQuad: !!c.foto, semQuad: !c.foto, arquivoQuad: "santinho-quadrado-" + c.num + ".jpg", compartilhou: function(){ rastrear("compartilhou-" + c.num, "Compartilhou no WhatsApp: " + c.num + " " + c.apelido); }, abrir: function(){ rastrear("perfil-" + c.num, "Abriu perfil: " + c.num + " " + c.apelido); self.setState({ sel: c.num, copiado: false }); }, naCola: cola.indexOf(c.num) >= 0, podeAdd: cola.indexOf(c.num) < 0 && !cheia, bloqueado: cola.indexOf(c.num) < 0 && cheia, alternar: function(){ alternar(c.num); }, socio: c.socio, temSocio: !!c.socio, prof: c.prof || "", temProf: !!c.prof, papel: /^Sócia/.test(c.socio || "") ? "Candidata" : "Candidato", prior: c.prior.map(function(t, i){ return { n: i + 1, t: t }; }), temPrior: c.prior.length > 0, bio: c.bio, temBio: !!c.bio, semTexto: !(c.formacao || c.atuacao || c.bio || c.socio || c.prior.length), areas: c.areasList.map(function(a){ return { nome: a }; }), waUrl: "https://wa.me/?text=" + encodeURIComponent(msg(c)), fbUrl: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pagina(c)) + "&quote=" + encodeURIComponent(msg(c)), xUrl: "https://x.com/intent/post?text=" + encodeURIComponent(msg(c)), arquivo: "santinho-" + c.num + "-" + semAcento(c.apelido).replace(/[^a-z0-9]+/g, "-") + ".jpg", temAreas: c.areasList.length > 0 };
     }
     var selC0 = CANDIDATOS.filter(function(c){ return c.num === self.state.sel; })[0];
     var sel = selC0 ? monta(selC0) : null;
