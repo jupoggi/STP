@@ -23,6 +23,7 @@ html{scroll-behavior:smooth}
 .stp-tabbed{position:relative;display:block;padding-left:var(--g)}
 .stp-tab{position:absolute;left:0;top:0.06em;height:0.78em;width:var(--tab);display:block}
 .stp-tabbed:first-child:not(:last-child) .stp-tab{top:auto;bottom:0.1em}
+.stp-carimbo{position:absolute;top:18px;right:14px;z-index:2;padding:7px 14px 3px;border:4px solid #E50000;background:rgba(255,255,255,.92);color:#E50000;font-family:'Gotham Condensed',sans-serif;font-weight:700;font-size:26px;line-height:1;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-8deg);box-shadow:0 0 0 2px rgba(255,255,255,.92);pointer-events:none}
 .stp-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);min-height:660px}
 @media (max-width: 900px){.stp-hero{grid-template-columns:1fr}.stp-hero-photo{min-height:360px!important}}
 .stp-btn:hover{transform:translateY(-2px)!important}
@@ -109,9 +110,9 @@ html{scroll-behavior:smooth}
 <span class="stp-tabbed" style="color: #111111"><i class="stp-tab" style="background: #111111"></i>escolheu<br>o São Paulo!</span>
 </h1>
 <div class="stp-rise-3" style="padding-left: var(--g); padding-right: 24px; display: flex; flex-direction: column; gap: 26px">
-<p style="margin: 0; max-width: 560px; font-size: 23px; line-height: 1.3; color: #333333">Sócios que querem mudar o jeito de administrar o São Paulo: democratização, responsabilidade financeira e transparência nos atos de gestão.</p>
+<p style="margin: 0; max-width: 560px; font-size: 23px; line-height: 1.3; color: #333333"><strong style="font-weight: 700; color: #E50000">Obrigado, sócias e sócios: 28 eleitos!</strong> O grupo que mais elegeu conselheiros na Assembleia Geral.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a class="stp-btn" href="#candidatos" style="display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 4px 26px 0; background: #E50000; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: 0.08em; text-transform: uppercase">Conheça os candidatos</a>
+<a class="stp-btn" href="#candidatos" style="display: inline-flex; align-items: center; gap: 14px; min-height: 56px; padding: 4px 26px 0; background: #E50000; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: 0.08em; text-transform: uppercase">Conheça os eleitos</a>
 <a class="stp-btn" href="#manifesto" style="display: inline-flex; align-items: center; min-height: 56px; padding: 4px 26px 0; border: 2px solid #111111; color: #111111; text-decoration: none; font-weight: 700; font-size: 21px; letter-spacing: 0.08em; text-transform: uppercase">Leia o manifesto</a>
 </div>
 </div>
@@ -288,12 +289,14 @@ html{scroll-behavior:smooth}
 <span style="font-size: 17px; color: #555555; padding-left: 6px">{{countLabel}}</span>
 </div>
 </div>
-<p style="margin: -14px 0 0; padding: 14px 22px; background: #FFFFFF; border-left: 6px solid #E50000; font-size: 19px; line-height: 1.35; color: #333333"><strong style="font-weight: 700; color: #E50000; text-transform: uppercase; letter-spacing: 0.06em">Monte sua cola:</strong> clique, escolha até 20 candidatos e mande sua lista pelo WhatsApp para levar no dia da Assembleia.</p>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 28px">
 <sc-for list="{{lista}}" as="c" hint-placeholder-count="8">
 <article id="cand-{{c.num}}" class="stp-lift stp-zoom" style="scroll-margin-top: 24px; display: flex; flex-direction: column; background: #FFFFFF; overflow: hidden">
-<button type="button" onClick="{{c.abrir}}" aria-label="Ver o perfil de {{c.apelido}}" title="Ver perfil completo" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; overflow: hidden; cursor: pointer">
+<button type="button" onClick="{{c.abrir}}" aria-label="Ver o perfil de {{c.apelido}}" title="Ver perfil completo" style="position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; overflow: hidden; cursor: pointer">
+<sc-if value="{{c.eleito}}" hint-placeholder-val="{{ true }}">
+<span class="stp-carimbo" aria-label="Eleito conselheiro">Eleito</span>
+</sc-if>
 <sc-if value="{{c.temFoto}}" hint-placeholder-val="{{ true }}">
 <img src="{{c.sant}}" alt="Santinho de {{c.apelido}}, candidato número {{c.num}}" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #AAABAE">
 </sc-if>
@@ -314,15 +317,6 @@ html{scroll-behavior:smooth}
 </div>
 <div style="padding: 14px 12px 14px; display: flex; flex-direction: column; flex: 1; gap: 8px">
 <button class="stp-btn" type="button" onClick="{{c.abrir}}" style="align-self: stretch; min-height: 48px; padding: 3px 18px 0; border: 2px solid #E50000; background: #FFFFFF; color: #E50000; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer">Ver perfil completo</button>
-<sc-if value="{{c.naCola}}" hint-placeholder-val="{{ false }}">
-<button class="stp-btn" type="button" onClick="{{c.alternar}}" aria-pressed="true" aria-label="Tirar {{c.apelido}} da sua cola" style="min-height: 48px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #111111; background: #111111; color: #FFFFFF">✓ Na sua cola</button>
-</sc-if>
-<sc-if value="{{c.podeAdd}}" hint-placeholder-val="{{ true }}">
-<button class="stp-btn" type="button" onClick="{{c.alternar}}" aria-pressed="false" aria-label="Pôr {{c.apelido}} na sua cola" style="min-height: 48px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #111111; background: #FFFFFF; color: #111111">+ Pôr na minha cola</button>
-</sc-if>
-<sc-if value="{{c.bloqueado}}" hint-placeholder-val="{{ false }}">
-<button type="button" disabled style="min-height: 48px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #CCCCCC; background: #F0EFED; color: #888888; cursor: not-allowed">Cola completa (20)</button>
-</sc-if>
 </div>
 </article>
 </sc-for>
@@ -380,70 +374,9 @@ html{scroll-behavior:smooth}
 </footer>
 
 
-<!-- Barra da cola -->
 <!-- Voltar ao topo -->
 <sc-if value="{{topoSolto}}" hint-placeholder-val="{{ false }}">
 <button class="stp-btn stp-topo" type="button" onClick="{{irTopo}}" aria-label="Voltar ao topo" title="Voltar ao topo" style="position: fixed; right: 20px; bottom: 20px; z-index: 41; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border: 0; background: #111111; color: #FFFFFF; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
-</sc-if>
-<sc-if value="{{temCola}}" hint-placeholder-val="{{ false }}">
-<div role="region" aria-label="Sua cola" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #FFFFFF; border-top: 4px solid #E50000; box-shadow: 0 -8px 24px rgba(0,0,0,.12)">
-<sc-if value="{{topoNaBarra}}" hint-placeholder-val="{{ false }}">
-<button class="stp-btn stp-topo" type="button" onClick="{{irTopo}}" aria-label="Voltar ao topo" title="Voltar ao topo" style="position: absolute; right: 20px; bottom: calc(100% + 16px); z-index: 41; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border: 0; background: #111111; color: #FFFFFF; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
-</sc-if>
-<div style="max-width: 1360px; margin: 0 auto; padding: 12px var(--g); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
-<div style="display: flex; align-items: baseline; gap: 10px; margin-right: auto">
-<span style="font-weight: 700; font-size: 15px; letter-spacing: 0.18em; color: #E50000">SUA COLA</span>
-<span style="font-weight: 700; font-size: 30px; line-height: 1; color: #111111">{{colaN}}<span style="font-size: 18px; color: #555555">/20</span></span>
-<span style="font-size: 16px; color: #555555">{{colaResumo}}</span>
-</div>
-<button type="button" onClick="{{limparCola}}" style="min-height: 48px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 0; background: transparent; color: #888888">Limpar cola</button>
-<button class="stp-btn" type="button" onClick="{{baixarDaBarra}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #E50000; background: #FFFFFF; color: #E50000"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Baixe a imagem</button>
-<button class="stp-btn" type="button" onClick="{{abrirCola}}" style="min-height: 48px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #111111; background: #FFFFFF; color: #111111">Ver cola</button>
-<a class="stp-btn" href="{{colaWa}}" onClick="{{enviouCola}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 3px 18px 0; background: #E50000; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2-1-1 .8a4.5 4.5 0 0 1-2.4-2.4l.8-1-1-2z"></path></svg>Enviar pelo WhatsApp</a>
-</div>
-</div>
-</sc-if>
-
-<!-- Cola (janela) -->
-<sc-if value="{{colaAberta}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="Sua cola" style="position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px; overflow-y: auto; background: rgba(17,17,17,.72)">
-<button type="button" onClick="{{fecharCola}}" aria-label="Fechar cola" style="position: fixed; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
-<article style="position: relative; width: 100%; max-width: 640px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0,0,0,.4)">
-<button class="stp-btn" type="button" onClick="{{fecharCola}}" aria-label="Fechar" style="position: absolute; top: 16px; right: 16px; z-index: 2; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: #111111; color: #FFFFFF; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
-<div style="padding: 32px 0 28px; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; padding: 0 32px; font-weight: 700; font-size: 14px; letter-spacing: 0.18em; color: #E50000">CONSELHO DELIBERATIVO · SPFC 2026</p>
-<h2 style="margin: 0; font-weight: 700; font-size: 52px; line-height: 0.92; text-transform: uppercase; display: flex; flex-direction: column; gap: 0.08em; --g: 32px; --tab: 18px">
-<span class="stp-tabbed" style="color: #E50000"><i class="stp-tab" style="background: #E50000"></i>Minha</span>
-<span class="stp-tabbed" style="color: #111111"><i class="stp-tab" style="background: #111111"></i>cola</span>
-</h2>
-<p style="margin: 0; padding: 0 32px; font-size: 18px; color: #555555">{{colaN}} de 20 candidatos escolhidos. Mande o texto pelo WhatsApp ou baixe a imagem para salvar no celular.</p>
-<ul style="margin: 0; padding: 0 32px; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 24px">
-<sc-for list="{{colaLista}}" as="k" hint-placeholder-count="6">
-<li style="display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid #D9D9D9">
-<span style="font-weight: 700; font-size: 22px; color: #E50000; width: 42px">{{k.num}}</span>
-<span style="flex: 1; font-weight: 700; font-size: 18px; text-transform: uppercase; color: #111111">{{k.apelido}}</span>
-<button type="button" onClick="{{k.tirar}}" aria-label="Tirar {{k.apelido}} da cola" title="Tirar da cola" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #888888; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
-</li>
-</sc-for>
-</ul>
-<div style="padding: 6px 32px 0; display: flex; flex-wrap: wrap; gap: 8px">
-<a class="stp-btn" href="{{colaWa}}" onClick="{{enviouCola}}" target="_blank" rel="noopener" style="flex: 1 1 220px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 3px 16px 0; background: #E50000; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.2-1.6-2-1-1 .8a4.5 4.5 0 0 1-2.4-2.4l.8-1-1-2z"></path></svg>Enviar pelo WhatsApp</a>
-<button class="stp-btn" type="button" onClick="{{copiarCola}}" style="flex: 1 1 160px; min-height: 48px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #111111; background: #111111; color: #FFFFFF">{{colaCopiaLabel}}</button>
-<button class="stp-btn" type="button" onClick="{{baixarImagem}}" style="flex: 1 1 100%; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #E50000; background: #FFFFFF; color: #E50000"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>{{imagemLabel}}</button>
-<sc-if value="{{temImgAviso}}" hint-placeholder-val="{{ false }}">
-<p style="flex: 1 1 100%; margin: 4px 0 0; font-size: 16px; line-height: 1.35; color: #555555">{{imgAviso}}</p>
-</sc-if>
-<sc-if value="{{temColaImg}}" hint-placeholder-val="{{ false }}">
-<img src="{{colaImg}}" alt="Imagem da sua cola" style="flex: 1 1 100%; width: 100%; max-width: 320px; height: auto; display: block; margin: 4px auto 0; border: 1px solid #DDDDDD">
-</sc-if>
-</div>
-<div style="padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
-<button type="button" onClick="{{fecharCola}}" style="border: 0; background: transparent; padding: 8px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: #111111; cursor: pointer">← Continuar escolhendo</button>
-<button type="button" onClick="{{limparCola}}" style="border: 0; background: transparent; padding: 8px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: #888888; cursor: pointer">Limpar cola</button>
-</div>
-</div>
-</article>
-</div>
 </sc-if>
 
 <!-- Perfil do candidato (janela) -->
@@ -453,21 +386,15 @@ html{scroll-behavior:smooth}
 <article style="position: relative; width: 100%; max-width: 980px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0,0,0,.4)">
 <button class="stp-btn" type="button" onClick="{{fechar}}" aria-label="Fechar" style="position: absolute; top: 16px; right: 16px; z-index: 2; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 0; background: #111111; color: #FFFFFF; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
 <div style="display: flex; flex-wrap: wrap">
-<div style="flex: 1 1 340px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #F2F2F2">
+<div style="position: relative; flex: 1 1 340px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: #F2F2F2">
+<sc-if value="{{sel.eleito}}" hint-placeholder-val="{{ true }}">
+<span class="stp-carimbo" style="top: 44px; left: 44px; right: auto" aria-label="Eleito conselheiro">Eleito</span>
+</sc-if>
 <sc-if value="{{sel.temQuad}}" hint-placeholder-val="{{ true }}">
 <img src="{{sel.quad}}" alt="Santinho de {{sel.apelido}}, número {{sel.num}}" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #FFFFFF">
 </sc-if>
 <sc-if value="{{sel.semQuad}}" hint-placeholder-val="{{ false }}">
 <div style="width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; background: #FFFFFF; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 120px; color: #E50000">{{sel.num}}</div>
-</sc-if>
-<sc-if value="{{sel.naCola}}" hint-placeholder-val="{{ false }}">
-<button class="stp-btn" type="button" onClick="{{sel.alternar}}" aria-pressed="true" style="min-height: 52px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #111111; background: #111111; color: #FFFFFF">✓ Na sua cola ({{colaN}}/20)</button>
-</sc-if>
-<sc-if value="{{sel.podeAdd}}" hint-placeholder-val="{{ true }}">
-<button class="stp-btn" type="button" onClick="{{sel.alternar}}" aria-pressed="false" style="min-height: 52px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #111111; background: #FFFFFF; color: #111111">+ Pôr na minha cola</button>
-</sc-if>
-<sc-if value="{{sel.bloqueado}}" hint-placeholder-val="{{ false }}">
-<button type="button" disabled style="min-height: 52px; padding: 3px 14px 0; font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; border: 2px solid #CCCCCC; background: #F0EFED; color: #888888; cursor: not-allowed">Cola completa (20)</button>
 </sc-if>
 <span style="font-family: 'Gotham Condensed', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #111111">Compartilhe este perfil</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -748,6 +675,8 @@ function rastrear(caminho, titulo){
     document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") esvaziar(); });
   } catch (e) {}
 })();
+// Eleitos ao Conselho Deliberativo na Assembleia Geral de 2026 (lista oficial do SPFC, listageralago-2026.pdf)
+var ELEITOS = ["002",  "005",  "006",  "008",  "012",  "015",  "020",  "023",  "028",  "030",  "032",  "033",  "036",  "038",  "043",  "049",  "054",  "061",  "067",  "068",  "071",  "074",  "077",  "080",  "083",  "087",  "101",  "103"];
 var COLA_KEY = "stp-cola-2026";
 function lerCola(){ try { var v = JSON.parse(window.localStorage.getItem(COLA_KEY) || "[]"); return Array.isArray(v) ? v.filter(function(n){ return CANDIDATOS.some(function(c){ return c.num === n; }); }).slice(0, MAX_COLA) : []; } catch (e) { return []; } }
 function carregaImg(src){
@@ -846,7 +775,7 @@ class Component extends DCLogic {
     }).map(function(c0){ return monta(c0); });
     function monta(c0){
       var c = completa(c0);
-      return { num: c.num, apelido: c.apelido, nome: c.nome, sant: c.sant, temFoto: !!c.sant, semFoto: !c.sant, conselheiro: !!c.cargo, cargo: c.cargo || "", formacao: c.formacao, atuacao: c.atuacao, temFormacao: !!c.formacao, temAtuacao: !!c.atuacao, temCv: !!(c.formacao || c.atuacao || c.socio), pagina: pagina(c), quad: c.foto || "", temQuad: !!c.foto, semQuad: !c.foto, arquivoQuad: "santinho-quadrado-" + c.num + ".jpg", compartilhou: function(){ rastrear("compartilhou-" + c.num, "Compartilhou no WhatsApp: " + c.num + " " + c.apelido); }, abrir: function(){ rastrear("perfil-" + c.num, "Abriu perfil: " + c.num + " " + c.apelido); self.setState({ sel: c.num, copiado: false }); }, naCola: cola.indexOf(c.num) >= 0, podeAdd: cola.indexOf(c.num) < 0 && !cheia, bloqueado: cola.indexOf(c.num) < 0 && cheia, alternar: function(){ alternar(c.num); }, socio: c.socio, temSocio: !!c.socio, prof: c.prof || "", temProf: !!c.prof, papel: /^Sócia/.test(c.socio || "") ? "Candidata" : "Candidato", prior: c.prior.map(function(t, i){ return { n: i + 1, t: t }; }), temPrior: c.prior.length > 0, bio: c.bio, temBio: !!c.bio, semTexto: !(c.formacao || c.atuacao || c.bio || c.socio || c.prior.length), areas: c.areasList.map(function(a){ return { nome: a }; }), waUrl: "https://wa.me/?text=" + encodeURIComponent(msg(c)), fbUrl: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pagina(c)) + "&quote=" + encodeURIComponent(msg(c)), xUrl: "https://x.com/intent/post?text=" + encodeURIComponent(msg(c)), arquivo: "santinho-" + c.num + "-" + semAcento(c.apelido).replace(/[^a-z0-9]+/g, "-") + ".jpg", temAreas: c.areasList.length > 0 };
+      return { num: c.num, apelido: c.apelido, nome: c.nome, eleito: ELEITOS.indexOf(c.num) >= 0, sant: c.sant, temFoto: !!c.sant, semFoto: !c.sant, conselheiro: !!c.cargo, cargo: c.cargo || "", formacao: c.formacao, atuacao: c.atuacao, temFormacao: !!c.formacao, temAtuacao: !!c.atuacao, temCv: !!(c.formacao || c.atuacao || c.socio), pagina: pagina(c), quad: c.foto || "", temQuad: !!c.foto, semQuad: !c.foto, arquivoQuad: "santinho-quadrado-" + c.num + ".jpg", compartilhou: function(){ rastrear("compartilhou-" + c.num, "Compartilhou no WhatsApp: " + c.num + " " + c.apelido); }, abrir: function(){ rastrear("perfil-" + c.num, "Abriu perfil: " + c.num + " " + c.apelido); self.setState({ sel: c.num, copiado: false }); }, naCola: cola.indexOf(c.num) >= 0, podeAdd: cola.indexOf(c.num) < 0 && !cheia, bloqueado: cola.indexOf(c.num) < 0 && cheia, alternar: function(){ alternar(c.num); }, socio: c.socio, temSocio: !!c.socio, prof: c.prof || "", temProf: !!c.prof, papel: /^Sócia/.test(c.socio || "") ? "Candidata" : "Candidato", prior: c.prior.map(function(t, i){ return { n: i + 1, t: t }; }), temPrior: c.prior.length > 0, bio: c.bio, temBio: !!c.bio, semTexto: !(c.formacao || c.atuacao || c.bio || c.socio || c.prior.length), areas: c.areasList.map(function(a){ return { nome: a }; }), waUrl: "https://wa.me/?text=" + encodeURIComponent(msg(c)), fbUrl: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pagina(c)) + "&quote=" + encodeURIComponent(msg(c)), xUrl: "https://x.com/intent/post?text=" + encodeURIComponent(msg(c)), arquivo: "santinho-" + c.num + "-" + semAcento(c.apelido).replace(/[^a-z0-9]+/g, "-") + ".jpg", temAreas: c.areasList.length > 0 };
     }
     var selC0 = CANDIDATOS.filter(function(c){ return c.num === self.state.sel; })[0];
     var sel = selC0 ? monta(selC0) : null;
@@ -883,7 +812,7 @@ class Component extends DCLogic {
       liderProx: function(){ self.setState({ lid: ((self.state.lid || 0) + 1) % LIDERES.length }); mostraAba(); },
       faces: faces,
       temCola: cola.length > 0 && !sel && !this.state.colaAberta,
-      topoSolto: !!this.state.longe && cola.length === 0 && !sel && !this.state.colaAberta,
+      topoSolto: !!this.state.longe && !sel,
       topoNaBarra: !!this.state.longe && cola.length > 0 && !sel && !this.state.colaAberta,
       menuAberto: !!this.state.menu,
       menuFechado: !this.state.menu,
