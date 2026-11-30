@@ -262,8 +262,8 @@ html{scroll-behavior:smooth}
 <section aria-label="Abertura dos candidatos" style="background: #E50000; color: #FFFFFF">
 <div style="max-width: 1360px; margin: 0 auto; padding: 88px var(--g) 64px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 18px; max-width: 820px">
-<p style="margin: 0; font-weight: 700; font-size: 15px; letter-spacing: 0.18em; color: #FFFFFF; opacity: 0.85">NOSSOS CANDIDATOS AO CONSELHO DELIBERATIVO</p>
-<h2 style="margin: 0; font-weight: 700; font-size: clamp(56px, 7vw, 112px); line-height: 0.86; text-transform: uppercase">{{totalLabel}} sócios,<br>uma só camisa</h2>
+<p style="margin: 0; font-weight: 700; font-size: 15px; letter-spacing: 0.18em; color: #FFFFFF; opacity: 0.85">NOSSOS ELEITOS AO CONSELHO DELIBERATIVO</p>
+<h2 style="margin: 0; font-weight: 700; font-size: clamp(56px, 7vw, 112px); line-height: 0.86; text-transform: uppercase">28 eleitos,<br>uma só camisa!</h2>
 <div style="width: 72px; height: 6px; background: #FFFFFF"></div>
 </div>
 <p style="margin: 0; max-width: 440px; font-size: 22px; line-height: 1.3">Conheça os candidatos do Salve o Tricolor Paulista, sócios que amam nosso clube e querem fiscalizar, cobrar e trazer o São Paulo de volta ao seu lugar.</p>
@@ -798,7 +798,7 @@ class Component extends DCLogic {
     }
     var selC0 = CANDIDATOS.filter(function(c){ return c.num === self.state.sel; })[0];
     var sel = selC0 ? monta(selC0) : null;
-    var comFoto = CANDIDATOS.filter(function(c){ return !!c.foto; });
+    var comFoto = CANDIDATOS.filter(function(c){ return !!c.foto && ELEITOS.indexOf(c.num) >= 0; }).sort(function(a, b){ return votosDe(b.num) - votosDe(a.num); });
     var faces = comFoto.concat(comFoto).map(function(c, i){
       return { num: c.num, apelido: c.apelido, foto: c.foto, tilt: TILTS[i % TILTS.length], ir: function(ev){
         try { if (ev && ev.preventDefault) ev.preventDefault(); } catch (e) {}
